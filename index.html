@@ -7,16 +7,32 @@
   <meta name="description" content="Loja online moderna com produtos para cabelo cacheado: finalizadores, cremes, shampoos, acessórios e kits." />
   <style>
     :root{
-      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#ff6b8a; --glass: rgba(255,255,255,0.04);
-      --max-width:1200px; --radius:12px; --shadow: 0 6px 20px rgba(2,6,23,0.6);
+      /* Mude a cor do fundo aqui: --bg */
+      --bg: #fff0f5; /* exemplo: rosa claro */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#ff6b8a;
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1200px; /* CORRIGIDO (antes estava gigante) */
+      --radius:12px;
+      --shadow: 0 6px 20px rgba(2,6,23,0.6);
       --success:#22c55e;
+      --text: #061021; /* cor padrão do texto */
     }
+
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
-      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-      background: linear-gradient(180deg,#071022 0%, #071929 60%); color:#e6eef8; -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale; padding:32px; display:flex; justify-content:center;
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      /* aplicação correta da variável de fundo */
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      justify-content:center;
     }
     .site{width:100%; max-width:var(--max-width)}
 
@@ -82,7 +98,6 @@
     .muted{color:var(--muted)}
     .badge{background:rgba(255,255,255,0.06); padding:6px 8px; border-radius:8px; font-size:12px}
     a{color:inherit}
-
   </style>
 </head>
 <body>
