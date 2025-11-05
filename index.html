@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loja Cacheada — Cuidados & Estilo</title>
+  <meta name="description" content="Loja online moderna com produtos para cabelo cacheado: finalizadores, cremes, shampoos, acessórios e kits." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#ff6b8a; --glass: rgba(255,255,255,0.04);
+      --max-width:1200px; --radius:12px; --shadow: 0 6px 20px rgba(2,6,23,0.6);
+      --success:#22c55e;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,#071022 0%, #071929 60%); color:#e6eef8; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; padding:32px; display:flex; justify-content:center;
+    }
+    .site{width:100%; max-width:var(--max-width)}
+
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px}
+    .brand{display:flex; gap:14px; align-items:center}
+    .logo{width:56px; height:56px; background:linear-gradient(135deg,var(--accent),#ff9db0); border-radius:12px; display:grid; place-items:center; font-weight:700; color:#061021}
+    .brand h1{margin:0;font-size:20px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .controls{display:flex; gap:12px; align-items:center}
+    .search{background:var(--glass); border-radius:10px; padding:8px 12px; display:flex; align-items:center; gap:8px; min-width:220px}
+    .search input{background:transparent; border:0; outline:none; color:inherit; width:160px}
+
+    .btn{background:linear-gradient(90deg,var(--accent),#ff9db0); border:0; color:#061021; padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:600}
+    .icon-btn{background:transparent; border:0; color:inherit; padding:8px; border-radius:10px; cursor:pointer}
+
+    .hero{display:grid; grid-template-columns:1fr 380px; gap:20px; align-items:center; margin-bottom:26px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:28px; border-radius:16px; box-shadow:var(--shadow)}
+    .hero h2{margin:0 0 8px 0; font-size:28px}
+    .hero p{margin:0 0 16px 0; color:var(--muted)}
+    .hero .cta{display:flex; gap:10px}
+
+    .promo{background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><rect width="100%" height="100%" fill="%23091a2b" rx="20"/></svg>') center/cover no-repeat; border-radius:16px; padding:18px; min-height:160px; display:flex; flex-direction:column; justify-content:space-between}
+    .promo h3{margin:0}
+    .promo p{margin:0;color:var(--muted)}
+
+    main{display:grid; grid-template-columns: 220px 1fr; gap:20px}
+
+    /* sidebar filters */
+    .sidebar{background:var(--card); border-radius:14px; padding:16px}
+    .filter h4{margin:0 0 8px 0}
+    .categories{display:flex; flex-direction:column; gap:8px}
+    .chip{background:transparent; border:1px solid rgba(255,255,255,0.04); padding:8px 10px; border-radius:999px; cursor:pointer}
+
+    /* product grid */
+    .catalog{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:12px; box-shadow: 0 6px 16px rgba(2,6,23,0.55); display:flex; flex-direction:column; gap:10px}
+    .thumb{height:170px; border-radius:10px; overflow:hidden; display:grid; place-items:center; background:linear-gradient(180deg,#071226, #08162a);}
+    .thumb img{max-width:100%; max-height:100%; object-fit:cover}
+    .card h5{margin:0;font-size:16px}
+    .price-row{display:flex; justify-content:space-between; align-items:center}
+    .price{font-weight:700}
+
+    /* cart */
+    .cart-drawer{position:fixed; right:22px; top:90px; width:360px; max-width:calc(100% - 40px); background:linear-gradient(180deg,#071826, #071226); border-radius:12px; padding:14px; box-shadow:var(--shadow)}
+    .cart-items{display:flex; flex-direction:column; gap:10px; max-height:320px; overflow:auto; margin-bottom:12px}
+    .cart-empty{color:var(--muted); text-align:center}
+
+    footer{margin-top:26px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between}
+
+    /* modal */
+    .modal-backdrop{position:fixed; inset:0; background:rgba(2,6,23,0.6); display:none; place-items:center; z-index:40}
+    .modal{background:var(--card); border-radius:12px; padding:18px; width:min(880px,95%); display:grid; grid-template-columns:1fr 1fr; gap:12px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      main{grid-template-columns:1fr}
+      .cart-drawer{right:12px; top:auto; bottom:12px; width:94%;}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .badge{background:rgba(255,255,255,0.06); padding:6px 8px; border-radius:8px; font-size:12px}
+    a{color:inherit}
+
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">LC</div>
+        <div>
+          <h1>Loja Cacheada</h1>
+          <p>Produtos pensados para amor e definição dos cachos</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search" role="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></circle></svg>
+          <input id="searchInput" placeholder="Pesquisar por produto, por exemplo: creme" aria-label="Pesquisar produtos">
+        </div>
+        <button class="icon-btn" id="favoritesBtn" title="Favoritos">❤</button>
+        <button class="btn" id="openCartBtn" aria-expanded="false">Carrinho (<span id="cartCount">0</span>)</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Cuide dos seus cachos com carinho</h2>
+        <p>Seleção de finalizadores, cremes, shampoos, óleos e acessórios para todos os tipos de cacho — tudo em um só lugar.</p>
+        <div class="cta">
+          <button class="btn" onclick="scrollToCatalog()">Ver produtos</button>
+          <button class="icon-btn" onclick="filterCategory('kits')">Kits em oferta</button>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:8px; align-items:center">
+          <div class="badge">Frete grátis acima de R$199</div>
+          <div class="muted" style="font-size:13px">Compra segura • Entrega rápida</div>
+        </div>
+      </div>
+
+      <aside class="promo">
+        <div>
+          <h3>Banner Promocional</h3>
+          <p>Até 25% off em finalizadores para definição — por tempo limitado.</p>
+        </div>
+        <div style="display:flex; gap:8px">
+          <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Promo" style="width:80px; height:80px; object-fit:cover; border-radius:10px; background:#061425">
+          <div class="muted" style="font-size:13px">Dicas e rotinas de cuidados inclusas no blog.</div>
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <aside class="sidebar">
+        <div class="filter">
+          <h4>Filtrar</h4>
+          <div style="margin-top:8px">
+            <label class="muted">Tipo</label>
+            <div class="categories" style="margin-top:8px">
+              <button class="chip" onclick="filterCategory('todos')">Todos</button>
+              <button class="chip" onclick="filterCategory('finalizadores')">Finalizadores</button>
+              <button class="chip" onclick="filterCategory('cremes')">Cremes e máscaras</button>
+              <button class="chip" onclick="filterCategory('shampoo')">Shampoo</button>
+              <button class="chip" onclick="filterCategory('acessorios')">Acessórios</button>
+              <button class="chip" onclick="filterCategory('kits')">Kits</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <h4>Ordenar</h4>
+          <select id="sortSelect" style="width:100%; padding:8px; margin-top:8px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.04); color:inherit" onchange="applyFilters()">
+            <option value="relevancia">Relevância</option>
+            <option value="preco-asc">Preço: menor</option>
+            <option value="preco-desc">Preço: maior</option>
+          </select>
+        </div>
+
+        <div style="margin-top:18px">
+          <h4>Sobre</h4>
+          <p class="muted" style="font-size:13px">Esta é uma loja demo em um único arquivo HTML. Imagens e textos são exemplos — substitua por seus produtos e fotos.</p>
+        </div>
+      </aside>
+
+      <section>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+          <div>
+            <h3 style="margin:0">Produtos</h3>
+            <p class="muted" style="margin:4px 0 0 0">Encontre o que seus cachos precisam</p>
+          </div>
+          <div class="muted">Exibindo <span id="shownCount">0</span> produtos</div>
+        </div>
+
+        <div id="catalog" class="catalog" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Loja Cacheada — Todos os direitos reservados</div>
+      <div class="muted">Desenvolvido com ♡ — Edite este arquivo para conectar pagamentos e estoque</div>
+    </footer>
+
+    <!-- cart drawer (hidden by default) -->
+    <div id="cartDrawer" class="cart-drawer" style="display:none; z-index:60">
+      <h4 style="margin:0 0 10px 0">Seu carrinho</h4>
+      <div id="cartItems" class="cart-items"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <strong>Total:</strong>
+        <div><strong id="cartTotal">R$0,00</strong></div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px">
+        <button class="btn" onclick="checkout()">Finalizar</button>
+        <button class="icon-btn" onclick="clearCart()">Limpar</button>
+      </div>
+    </div>
+
+    <!-- modal product -->
+    <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal" role="document">
+        <div id="modalImages" style="display:flex; gap:8px; flex-direction:column">
+          <!-- image inserted here -->
+        </div>
+        <div>
+          <h3 id="modalTitle"></h3>
+          <p id="modalDesc" class="muted"></p>
+          <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+            <div class="price" id="modalPrice"></div>
+            <div class="badge" id="modalBadge"></div>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:8px">
+            <input id="modalQty" type="number" value="1" min="1" style="width:80px; padding:8px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.04); color:inherit">
+            <button class="btn" onclick="addToCartFromModal()">Adicionar ao carrinho</button>
+            <button class="icon-btn" onclick="closeModal()">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // *** Dados de exemplo dos produtos - substitua por seus itens reais ***
+    const products = [
+      {id:'p1', title:'Creme de Pentear Definição Intensa', price:49.90, category:'finalizadores', img:'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'Textura leve, excelente para definição e redução do frizz.'},
+      {id:'p2', title:'Máscara Hidratação Profunda 300g', price:79.90, category:'cremes', img:'https://images.unsplash.com/photo-1606813902903-7e54f9d3d6a6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'Reconstrói e nutre os fios secos e danificados.'},
+      {id:'p3', title:'Shampoo Suave sem Sulfato', price:39.00, category:'shampoo', img:'https://images.unsplash.com/photo-1580281657521-4b2d92c3d8f0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'Limpeza delicada, preserva a oleosidade natural.'},
+      {id:'p4', title:'Óleo Finalizador Leve - 50ml', price:34.50, category:'finalizadores', img:'https://images.unsplash.com/photo-1607746882042-944635dfe10e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'Brilho sem pesar.'},
+      {id:'p5', title:'Kit Rotina Cachos (Shampoo + Creme)', price:129.90, category:'kits', img:'https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'Kit econômico com produtos complementares.'},
+      {id:'p6', title:'Touca de Cetim', price:29.90, category:'acessorios', img:'https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'Protege os fios durante a noite.'},
+      {id:'p7', title:'Gel Modelador Extra Hold', price:44.00, category:'finalizadores', img:'https://images.unsplash.com/photo-1585386959984-a4155227c1e8?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'Fixa sem enrijecer.'},
+      {id:'p8', title:'Pente Garfo 2 em 1', price:25.00, category:'acessorios', img:'https://images.unsplash.com/photo-1545443813-3a77f6a0a0c6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', desc:'Ideal para volume e definição.'}
+    ];
+
+    // state
+    let state = {cart:{}, filter:'todos', search:'', sort:'relevancia'}
+
+    // utilities
+    function formatMoney(n){ return 'R$' + n.toFixed(2).replace('.',',') }
+    function el(q){ return document.querySelector(q) }
+
+    // render catalog
+    function renderCatalog(){
+      const catalog = el('#catalog'); catalog.innerHTML='';
+      let filtered = products.filter(p => (state.filter==='todos' || p.category===state.filter) && p.title.toLowerCase().includes(state.search.toLowerCase()));
+      // sorting
+      if(state.sort==='preco-asc') filtered.sort((a,b)=>a.price-b.price);
+      if(state.sort==='preco-desc') filtered.sort((a,b)=>b.price-a.price);
+
+      el('#shownCount').textContent = filtered.length;
+      el('#shownCount').setAttribute('aria-hidden','false');
+      el('#catalog').innerHTML = filtered.map(p => `
+        <article class="card" role="article">
+          <div class="thumb" onclick="openModal('${p.id}')" style="cursor:pointer">
+            <img src="${p.img}" alt="${p.title}">
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between">
+            <div>
+              <h5>${p.title}</h5>
+              <p class="muted" style="font-size:13px">${p.desc}</p>
+            </div>
+            <div class="price-row">
+              <div class="price">${formatMoney(p.price)}</div>
+              <div style="display:flex; gap:8px">
+                <button class="icon-btn" aria-label="Adicionar" onclick="addToCart('${p.id}',1,event)">➕</button>
+                <button class="icon-btn" aria-label="Detalhes" onclick="openModal('${p.id}',event)">🔍</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      el('#shownCount').textContent = filtered.length;
+    }
+
+    // filters and search
+    function filterCategory(cat){ state.filter = cat; applyFilters(); }
+    function applyFilters(){ state.search = el('#searchInput').value || ''; state.sort = el('#sortSelect').value; renderCatalog(); }
+    document.getElementById('searchInput').addEventListener('input', ()=>{ applyFilters(); });
+
+    // modal
+    function openModal(id, ev){ if(ev) ev.stopPropagation(); const p = products.find(x=>x.id===id); el('#modalTitle').textContent = p.title; el('#modalDesc').textContent = p.desc; el('#modalPrice').textContent = formatMoney(p.price); el('#modalBadge').textContent = p.category; el('#modalQty').value = 1; el('#modalImages').innerHTML = `<img src="${p.img}" alt="${p.title}" style="width:100%; border-radius:10px; max-height:380px; object-fit:cover">`; el('#modalBackdrop').style.display='grid'; }
+    function closeModal(){ el('#modalBackdrop').style.display='none'; }
+    function addToCartFromModal(){ const title = el('#modalTitle').textContent; const price = parseFloat(el('#modalPrice').textContent.replace('R$','').replace(',','.')); const qty = Number(el('#modalQty').value)||1; const p = products.find(x=>x.title===title); addToCart(p.id,qty); closeModal(); }
+
+    // cart management
+    function addToCart(id, qty=1, ev){ if(ev) ev.stopPropagation(); const item = products.find(p=>p.id===id); if(!item) return; state.cart[id] = (state.cart[id]||0) + qty; saveCart(); renderCart(); }
+    function removeFromCart(id){ delete state.cart[id]; saveCart(); renderCart(); }
+    function changeQty(id, val){ if(val<=0) removeFromCart(id); else { state.cart[id]=val; saveCart(); renderCart(); } }
+    function clearCart(){ state.cart={}; saveCart(); renderCart(); }
+
+    function renderCart(){ const box = el('#cartItems'); box.innerHTML=''; const ids = Object.keys(state.cart);
+      if(ids.length===0){ box.innerHTML = '<div class="cart-empty">Seu carrinho está vazio</div>'; el('#cartCount').textContent = 0; el('#cartTotal').textContent = formatMoney(0); return; }
+      let total = 0; ids.forEach(id=>{ const p = products.find(x=>x.id===id); const qty = state.cart[id]; const subtotal = p.price * qty; total += subtotal; box.insertAdjacentHTML('beforeend', `
+        <div style="display:flex; gap:10px; align-items:center">
+          <img src="${p.img}" alt="" style="width:56px; height:56px; object-fit:cover; border-radius:8px">
+          <div style="flex:1">
+            <div style="display:flex; justify-content:space-between; align-items:center"><strong>${p.title}</strong> <small class="muted">${formatMoney(subtotal)}</small></div>
+            <div style="margin-top:6px; display:flex; gap:6px; align-items:center">
+              <button class="icon-btn" onclick="changeQty('${id}', ${qty-1})">−</button>
+              <input type="number" value="${qty}" onchange="changeQty('${id}', Number(this.value))" style="width:56px; padding:6px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.04); color:inherit">
+              <button class="icon-btn" onclick="changeQty('${id}', ${qty+1})">+</button>
+              <button class="icon-btn" onclick="removeFromCart('${id}')">🗑</button>
+            </div>
+          </div>
+        </div>
+      `);
+      });
+      el('#cartTotal').textContent = formatMoney(total);
+      el('#cartCount').textContent = ids.reduce((s,k)=>s+state.cart[k],0);
+    }
+
+    function saveCart(){ localStorage.setItem('loja-cacheada-cart', JSON.stringify(state.cart)); }
+    function loadCart(){ try{ state.cart = JSON.parse(localStorage.getItem('loja-cacheada-cart')) || {}; }catch(e){ state.cart={}; } renderCart(); }
+
+    // cart drawer actions
+    el('#openCartBtn').addEventListener('click', ()=>{ const d = el('#cartDrawer'); d.style.display = d.style.display==='none'?'block':'none'; });
+
+    function checkout(){ const ids = Object.keys(state.cart); if(ids.length===0){ alert('Seu carrinho está vazio'); return; }
+      // Simulação de checkout: coletar dados mínimos e limpar carrinho
+      const nome = prompt('Nome para entrega:'); if(!nome) return; const endereco = prompt('Endereço de entrega:'); if(!endereco) return;
+      alert('Obrigado, '+nome+"! Pedido simulado criado. (Integre um gateway real para processar pagamentos.)"); clearCart(); }
+
+    // small helpers
+    function scrollToCatalog(){ document.querySelector('#catalog').scrollIntoView({behavior:'smooth'}); }
+
+    // init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('sortSelect').value = 'relevancia';
+    loadCart(); renderCatalog();
+
+    // accessibility: close modal with Escape
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+  </script>
+</body>
+</html>
